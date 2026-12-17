@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ملف أعمال مبادرة جيوب الطوارئ الذكية — طريق الملك فهد</title>
+  <!-- Google Fonts: Cairo & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'Tahoma', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#060c18',
+              900: '#0b1528',
+              800: '#10203c',
+              700: '#193159',
+            },
+            tealbrand: {
+              600: '#0d9488',
+              500: '#14b8a6',
+              400: '#2dd4bf',
+              100: '#ccfbf1',
+            },
+            amberbrand: {
+              600: '#d97706',
+              500: '#f59e0b',
+              400: '#fbbf24',
+              100: '#fef3c7',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Cairo', 'Inter', Tahoma, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0f766e;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #115e59;
+    }
+
+    /* Leaflet customization for RTL & Executive theme */
+    #live-map {
+      width: 100%;
+      height: 560px;
+      min-height: 440px;
+      z-index: 10;
+      border-radius: 0.75rem;
+    }
+    @media (min-width: 1024px) {
+      #live-map {
+        height: 620px;
+      }
+    }
+    .leaflet-popup-content {
+      direction: rtl;
+      text-align: right;
+      font-family: 'Cairo', sans-serif;
+      line-height: 1.65;
+      margin: 10px 14px;
+    }
+    .leaflet-control-layers {
+      direction: rtl;
+      text-align: right;
+      font-family: 'Cairo', sans-serif;
+      border-radius: 10px !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.16) !important;
+    }
+    .leaflet-control-layers-list label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 4px;
+      cursor: pointer;
+      font-size: 13px;
+      color: #1e293b;
+    }
+    .map-legend-box {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.85;
+      direction: rtl;
+      text-align: right;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.15);
+      color: #0f172a;
+    }
+    .map-legend-swatch {
+      display: inline-block;
+      width: 20px;
+      height: 5px;
+      margin-left: 8px;
+      vertical-align: middle;
+      border-radius: 999px;
+    }
+    .map-dot-swatch {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      margin-left: 8px;
+      vertical-align: middle;
+      border-radius: 50%;
+    }
+    .tab-btn.active {
+      background-color: #0d9488;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.35);
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-tealbrand-500 selection:text-white">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-navy-950/95 backdrop-blur-md text-white border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3.5">
+        <!-- Brand / Initiative Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-tealbrand-500 to-navy-700 border border-tealbrand-400/40 flex items-center justify-center shadow-inner">
+            <i class="fa-solid fa-road text-tealbrand-400 text-xl"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amberbrand-500/20 text-amberbrand-400 border border-amberbrand-500/30">
+                ملف أعمال ومبادرة
+              </span>
+              <span class="text-xs text-slate-400 hidden sm:inline">الرياض — محور طريق الملك فهد</span>
+            </div>
+            <h1 class="text-base sm:text-lg font-extrabold text-white tracking-tight mt-0.5">
+              جيوب الطوارئ الذكية ومنصات السحب الآلية
+            </h1>
+          </div>
+        </div>
+
+        <!-- Quick Section Navigation -->
+        <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto max-w-full pb-1 sm:pb-0 text-xs sm:text-sm font-semibold">
+          <a href="#executive-summary" class="px-3 py-2 rounded-lg text-slate-200 hover:bg-navy-800 hover:text-tealbrand-400 transition whitespace-nowrap">
+            الملخص التنفيذي
+          </a>
+          <a href="#methodologies" class="px-3 py-2 rounded-lg text-slate-200 hover:bg-navy-800 hover:text-tealbrand-400 transition whitespace-nowrap">
+            المنهجيات والتشغيل
+          </a>
+          <a href="#live-map-section" class="px-3 py-2 rounded-lg bg-tealbrand-600/20 text-tealbrand-400 border border-tealbrand-500/40 hover:bg-tealbrand-600 hover:text-white transition whitespace-nowrap">
+            <i class="fa-solid fa-map-location-dot ml-1"></i>الخريطة الحية
+          </a>
+          <a href="#arcgis-rs-gallery" class="px-3 py-2 rounded-lg text-slate-200 hover:bg-navy-800 hover:text-amberbrand-400 transition whitespace-nowrap">
+            <i class="fa-solid fa-satellite ml-1"></i>الاستشعار عن بُعد وArcGIS
+          </a>
+          <a href="#data-explorer" class="px-3 py-2 rounded-lg text-slate-200 hover:bg-navy-800 hover:text-tealbrand-400 transition whitespace-nowrap">
+            المواقع والمقاطع
+          </a>
+          <a href="#roadmap" class="px-3 py-2 rounded-lg text-slate-200 hover:bg-navy-800 hover:text-tealbrand-400 transition whitespace-nowrap">
+            خارطة الطريق
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Executive Summary Section -->
+  <section id="executive-summary" class="relative bg-gradient-to-b from-navy-950 via-navy-900 to-navy-800 text-white pt-12 pb-20 border-b border-navy-700">
+    <!-- Subtle geometric accent -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#2dd4bf 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Main Pitch -->
+        <div class="lg:col-span-8 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-tealbrand-500/15 border border-tealbrand-400/30 text-tealbrand-300 text-xs sm:text-sm font-bold">
+            <i class="fa-solid fa-bolt text-amberbrand-400"></i>
+            <span>مبادرة هندسية وتشغيلية لرفع انسيابية شريان الرياض الرئيسي</span>
+          </div>
+
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight text-white">
+            الاستجابة السريعة وجيوب الطوارئ الذكية على <span class="text-tealbrand-400">طريق الملك فهد</span>
+          </h2>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-3xl">
+            يستهدف المشروع محور طريق الملك فهد بامتداد يقارب <strong class="text-white">44 كم</strong> في كل اتجاه (<span dir="ltr" class="font-semibold text-amberbrand-300">NB &amp; SB</span>)، حيث تنخفض السرعات في أوقات الذروة والمقاطع الحرجة مقارنة بالسرعة المرجعية <strong class="text-white">90 كم/س</strong> بنسبة تصل إلى <strong class="text-rose-400">86.1%</strong> وزمن تأخير مقطعي يصل إلى <strong class="text-rose-400">19.2 دقيقة</strong>. يقدم الحل <strong class="text-tealbrand-300">جيوب طوارئ ذكية (30 م × 3.5 م)</strong> مزودة بمنصات سحب آلية وإخلاء سريع عبر السطحات لتقليص أثر التعطل والحوادث فوراً.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#live-map-section" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-tealbrand-900/50 transition">
+              <i class="fa-solid fa-layer-group"></i>
+              <span>استعراض الخريطة التفاعلية الحية</span>
+            </a>
+            <a href="#data-explorer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-100 border border-slate-600 font-bold text-sm sm:text-base transition">
+              <i class="fa-solid fa-table-list text-amberbrand-400"></i>
+              <span>استكشاف المواقع والمقاطع المرورية</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Executive Highlights Card -->
+        <div class="lg:col-span-4">
+          <div class="bg-navy-950/85 border border-slate-700/80 rounded-2xl p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <span class="text-sm font-bold text-tealbrand-400">مؤشرات الأداء والحل</span>
+              <span class="text-xs px-2.5 py-1 rounded-md bg-amberbrand-500/20 text-amberbrand-300 font-semibold">مرجع السرعة: 90 كم/س</span>
+            </div>
+
+            <div class="space-y-3 text-sm">
+              <div class="flex items-center justify-between bg-navy-900/90 p-3 rounded-xl border border-slate-800">
+                <span class="text-slate-300">طول المحور في كل اتجاه</span>
+                <span class="font-extrabold text-white text-base">~44 كم (NB / SB)</span>
+              </div>
+              <div class="flex items-center justify-between bg-navy-900/90 p-3 rounded-xl border border-slate-800">
+                <span class="text-slate-300">أعلى نسبة انخفاض للسرعة</span>
+                <span class="font-extrabold text-rose-400 text-base">86.1%</span>
+              </div>
+              <div class="flex items-center justify-between bg-navy-900/90 p-3 rounded-xl border border-slate-800">
+                <span class="text-slate-300">أقصى زمن تأخير مقطعي</span>
+                <span class="font-extrabold text-rose-400 text-base">19.2 دقيقة</span>
+              </div>
+              <div class="flex items-center justify-between bg-navy-900/90 p-3 rounded-xl border border-slate-800">
+                <span class="text-slate-300">أبعاد جيب الطوارئ القياسي</span>
+                <span class="font-extrabold text-tealbrand-400 text-base">30 م × 3.5 م</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+        <div class="bg-white/95 text-navy-900 rounded-2xl p-5 shadow-md border border-slate-200/80">
+          <div class="flex items-center justify-between text-tealbrand-600 mb-2">
+            <span class="text-xs font-bold uppercase">نطاق المحور</span>
+            <i class="fa-solid fa-route text-lg"></i>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-navy-950">~44 كم</div>
+          <p class="text-xs text-slate-600 mt-1">مساران رئيسيان (شمالي NB وجنوبي SB)</p>
+        </div>
+
+        <div class="bg-white/95 text-navy-900 rounded-2xl p-5 shadow-md border border-slate-200/80">
+          <div class="flex items-center justify-between text-rose-600 mb-2">
+            <span class="text-xs font-bold uppercase">ذروة التباطؤ</span>
+            <i class="fa-solid fa-gauge-high text-lg"></i>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-navy-950">86.1% / 19.2 د</div>
+          <p class="text-xs text-slate-600 mt-1">أقصى انخفاض سرعة وأعلى تأخير مقطعي</p>
+        </div>
+
+        <div class="bg-white/95 text-navy-900 rounded-2xl p-5 shadow-md border border-slate-200/80">
+          <div class="flex items-center justify-between text-amberbrand-600 mb-2">
+            <span class="text-xs font-bold uppercase">الأولوية القصوى</span>
+            <i class="fa-solid fa-ranking-star text-lg"></i>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-navy-950">4 مواقع (3/3)</div>
+          <p class="text-xs text-slate-600 mt-1">ضمن 7 مقاطع تباطؤ و16 مخرجاً موثقاً</p>
+        </div>
+
+        <div class="bg-white/95 text-navy-900 rounded-2xl p-5 shadow-md border border-slate-200/80">
+          <div class="flex items-center justify-between text-navy-700 mb-2">
+            <span class="text-xs font-bold uppercase">الجيب والمنصة</span>
+            <i class="fa-solid fa-robot text-lg text-tealbrand-600"></i>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-navy-950">30 م × 3.5 م</div>
+          <p class="text-xs text-slate-600 mt-1">سحب آلي بـ 4 خطوات دون مسارات التباطؤ/التسارع</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Methodologies & 4-Step Engineering Operation Section -->
+  <section id="methodologies" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-5">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-tealbrand-600 bg-tealbrand-100 px-3 py-1 rounded-full">
+          الإطار المنهجي والهندسي
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-navy-950 mt-2">
+          المنهجيات المطبقة وآلية التشغيل الذكية
+        </h2>
+      </div>
+      <p class="text-sm sm:text-base text-slate-600 max-w-xl">
+        تتكامل أدوات التحليل المكاني والنمذجة المرورية مع تصميم هندسي عملي يراعي طبيعة كل موقع ومسارات الخدمة.
+      </p>
+    </div>
+
+    <!-- 4 Core Methodologies Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+      <!-- Method 1 -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-navy-900 text-tealbrand-400 flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-map-pin"></i>
+          </div>
+          <div class="text-xs font-bold text-tealbrand-600 mb-1">01 / التحليل المكاني والتدقيق</div>
+          <h3 class="text-lg font-extrabold text-navy-950 mb-2">تحليل GIS وتدقيق الإحداثيات</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            دمج طبقات المسارات (<span dir="ltr">KML / GeoJSON</span>) مع المخارج ومواقع الأولوية ومقاطع التباطؤ، وفحص الانحرافات والبعد عن محور الطريق (مثل رصد انحرافات نقاط ومقاطع محددة كالوشم وعتيقة) قبل اعتماد الترسيم الهندسي.
+          </p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-semibold text-navy-700">
+          مخرجات: طبقات موحدة + تدقيق جودة مكانية
+        </div>
+      </div>
+
+      <!-- Method 2 -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-navy-900 text-amberbrand-400 flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+          <div class="text-xs font-bold text-amberbrand-600 mb-1">02 / نمذجة السرعة والتأخير</div>
+          <h3 class="text-lg font-extrabold text-navy-950 mb-2">قياس الأداء ببايثون (مرجع 90 كم/س)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            حساب متوسط السرعة عبر المقاطع المرورية في الاتجاهين، وتقدير نسبة الانخفاض عن <strong class="text-navy-900">90 كم/س</strong> (حتى <strong class="text-rose-600">86.1%</strong>) وزمن التأخير بالدقائق (حتى <strong class="text-rose-600">19.2 دقيقة</strong>) عبر الفترات اليومية والذروتين الصباحية والمسائية.
+          </p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-semibold text-navy-700">
+          مخرجات: مؤشرات تأخير ونسب انخفاض دقيقة
+        </div>
+      </div>
+
+      <!-- Method 3 -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-navy-900 text-tealbrand-400 flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <div class="text-xs font-bold text-tealbrand-600 mb-1">03 / ترتيب الأولويات والبيئة</div>
+          <h3 class="text-lg font-extrabold text-navy-950 mb-2">تقييم (0–3) والكثافة والمركبات</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            تصنيف المواقع من <strong class="text-navy-900">0 إلى 3</strong> بناءً على معايير الاختناق والحوادث وانخفاض السرعة، مع ربطها بالكثافة المحيطة (النهارية والمختلطة العالية أو السكنية) وخصائص المركبات كالشاحنات والمركبات الثقيلة وتداخل المسارات.
+          </p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-semibold text-navy-700">
+          مخرجات: مصفوفة أولوية للمرحلة التجريبية
+        </div>
+      </div>
+
+      <!-- Method 4 -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-navy-900 text-amberbrand-400 flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-gears"></i>
+          </div>
+          <div class="text-xs font-bold text-amberbrand-600 mb-1">04 / التصميم الهندسي والتشغيل</div>
+          <h3 class="text-lg font-extrabold text-navy-950 mb-2">جيب الطوارئ ومنصة السحب</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            تصميم جيب طوارئ بأبعاد <strong class="text-navy-900">30 م × 3.5 م</strong> (باستثناء مسارات التباطؤ والتسارع) مع مراعاة الجدران الاستنادية قبل الأنفاق، والاندماج مع طرق الخدمة، واقتطاع المسارات عند الحاجة.
+          </p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-semibold text-navy-700">
+          مخرجات: نموذج تشغيلي سريع الإخلاء
+        </div>
+      </div>
+    </div>
+
+    <!-- 4-Step Automated Operation & Pocket Specs Banner -->
+    <div class="bg-navy-950 text-white rounded-3xl p-6 sm:p-8 border border-slate-800 shadow-xl">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+        <div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-tealbrand-500/20 text-tealbrand-300 border border-tealbrand-500/30">
+            آلية الاستجابة الميدانية — 4 خطوات متكاملة
+          </span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-2">
+            دورة تشغيل الجيب الذكي ومنصة السحب الآلية
+          </h3>
+        </div>
+        <div class="bg-navy-900 border border-amberbrand-500/40 rounded-xl px-4 py-2.5 text-xs sm:text-sm">
+          <span class="text-amberbrand-400 font-bold"><i class="fa-solid fa-ruler-combined ml-1"></i>أبعاد الجيب:</span>
+          <span class="text-white font-extrabold mr-1">30 م × 3.5 م</span>
+          <span class="text-slate-400 block sm:inline sm:mr-2">(باستثناء مسارات التباطؤ والتسارع)</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-6">
+        <!-- Step 1 -->
+        <div class="bg-navy-900/90 border border-slate-800 rounded-2xl p-5 relative">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-tealbrand-600 text-white font-black flex items-center justify-center text-sm">1</span>
+            <i class="fa-solid fa-video text-tealbrand-400 text-lg"></i>
+          </div>
+          <h4 class="font-extrabold text-white text-base mb-1.5">الرصد بالكاميرات</h4>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            رصد فوري للمركبة المتعطلة أو الحادث وتحديد موقعها بدقة لتفعيل منظومة الاستجابة.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-navy-900/90 border border-slate-800 rounded-2xl p-5 relative">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-amberbrand-600 text-white font-black flex items-center justify-center text-sm">2</span>
+            <i class="fa-solid fa-traffic-light text-amberbrand-400 text-lg"></i>
+          </div>
+          <h4 class="font-extrabold text-white text-base mb-1.5">إغلاق المسار الأيمن</h4>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            تأمين المسار الأيمن وتوجيه الحركة المرورية بأمان لحماية منطقة المناورة والسحب.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-navy-900/90 border border-slate-800 rounded-2xl p-5 relative">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-tealbrand-600 text-white font-black flex items-center justify-center text-sm">3</span>
+            <i class="fa-solid fa-arrows-left-right text-tealbrand-400 text-lg"></i>
+          </div>
+          <h4 class="font-extrabold text-white text-base mb-1.5">تمدد المنصة والسحب</h4>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            تمدد منصة السحب الآلية نحو المسار الأيمن لسحب المركبة المتعطلة إلى داخل الجيب (<span dir="ltr">30m × 3.5m</span>).
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="bg-navy-900/90 border border-slate-800 rounded-2xl p-5 relative">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-amberbrand-600 text-white font-black flex items-center justify-center text-sm">4</span>
+            <i class="fa-solid fa-truck-pickup text-amberbrand-400 text-lg"></i>
+          </div>
+          <h4 class="font-extrabold text-white text-base mb-1.5">النقل بالسطحة</h4>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            إخلاء المركبة عبر السطحة وطريق الخدمة لإعادة فتح المسار النشط بأقل زمن توقف ممكن.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Embedded Live Interactive Map Section -->
+  <section id="live-map-section" class="py-16 bg-slate-100 border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-tealbrand-700 bg-tealbrand-100 px-3 py-1 rounded-full">
+            خريطة تفاعلية حية — <span dir="ltr">Leaflet.js</span>
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-navy-950 mt-2">
+            الخريطة الحية لمحور طريق الملك فهد ومواقع الجيوب
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-1">
+            يمكنك التحكم بالطبقات والخرائط الأساسية (شوارع / قمر صناعي)، أو النقر على أي موقع أو مقطع من الجداول أدناه للانتقال والتركيز عليه مباشرة على الخريطة.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btn-fit-road" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold shadow transition cursor-pointer">
+            <i class="fa-solid fa-maximize ml-1.5 text-tealbrand-400"></i>إظهار كامل المحور (44 كم)
+          </button>
+          <button type="button" id="btn-toggle-all-layers" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-navy-900 border border-slate-300 text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+            <i class="fa-solid fa-eye ml-1.5 text-amberbrand-600"></i>إظهار كل الطبقات
+          </button>
+        </div>
+      </div>
+
+      <!-- Map Container & Quick Focus Bar -->
+      <div class="bg-white rounded-2xl p-3 sm:p-4 border border-slate-200 shadow-lg space-y-3">
+        <!-- Quick Focus Chips for Priority Sites -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
+          <span class="font-bold text-slate-500 shrink-0"><i class="fa-solid fa-crosshairs ml-1 text-tealbrand-600"></i>انتقال سريع لمواقع الأولوية:</span>
+          <span id="quick-focus-chips" class="flex items-center gap-2 shrink-0"></span>
+        </div>
+
+        <div id="live-map" aria-label="خريطة طريق الملك فهد التفاعلية"></div>
+
+        <!-- Active Focus Banner -->
+        <div id="map-focus-status" class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-navy-900 text-slate-200 text-xs sm:text-sm">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-tealbrand-400 animate-pulse"></span>
+            <span id="focus-status-text">العرض الشامل لمساري طريق الملك فهد، المقاطع المرورية، مواقع الأولوية، والمخارج الـ 16.</span>
+          </div>
+          <span class="text-tealbrand-300 font-semibold">انقر على أي رمز أو خط لعرض التفاصيل</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ArcGIS & Remote Sensing Gallery Section -->
+  <section id="arcgis-rs-gallery" class="py-16 bg-gradient-to-b from-navy-950 via-navy-900 to-navy-950 text-white border-y border-slate-800 relative overflow-hidden">
+    <!-- Subtle spatial grid pattern -->
+    <div class="absolute inset-0 opacity-[0.06] pointer-events-none" style="background-image: linear-gradient(to right, #2dd4bf 1px, transparent 1px), linear-gradient(to bottom, #2dd4bf 1px, transparent 1px); background-size: 40px 40px;"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <!-- Section Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-slate-800 pb-6">
+        <div class="max-w-3xl space-y-2">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-tealbrand-500/15 border border-tealbrand-400/30 text-tealbrand-300 text-xs font-extrabold">
+            <i class="fa-solid fa-satellite-dish text-amberbrand-400"></i>
+            <span>التحقق البصري والجيومكاني — <span dir="ltr">ArcGIS Online &amp; Satellite Imagery</span></span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-tight">
+            معرض الخرائط التطبيقية والاستشعار عن بُعد <span class="text-tealbrand-400" dir="ltr">(ArcGIS &amp; Remote Sensing)</span>
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            توثيق احترافي لـ <strong class="text-white">10 مخرجات مكانية ومرئيات فضائية</strong> تُبرز مراحل التحليل الجغرافي، التحقق التضاريسي ثلاثي الأبعاد، وقياس عروض المسارات وحزام التشجير ومراكز الجذب النهارية على امتداد طريق الملك فهد. انقر على أي بطاقة لفتح <strong class="text-amberbrand-300">الموجز التحليلي الفني الكامل</strong>.
+          </p>
+        </div>
+
+        <!-- Interactive Filter Tabs -->
+        <div class="inline-flex flex-wrap bg-navy-950/90 p-1.5 rounded-2xl border border-slate-700/80 shadow-lg self-start lg:self-auto gap-1" role="tablist" aria-label="تصفية معرض الخرائط والاستشعار عن بُعد">
+          <button type="button" data-gallery-filter="all" class="gallery-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-tealbrand-600 text-white shadow">
+            الكل <span class="mr-1 px-1.5 py-0.5 rounded-full bg-white/20 text-[11px]">10</span>
+          </button>
+          <button type="button" data-gallery-filter="arcgis" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-300 hover:text-white hover:bg-navy-800">
+            الخرائط التطبيقية (ArcGIS) <span class="mr-1 px-1.5 py-0.5 rounded-full bg-slate-800 text-[11px]">2</span>
+          </button>
+          <button type="button" data-gallery-filter="rs" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-300 hover:text-white hover:bg-navy-800">
+            الاستشعار عن بُعد والمرئيات الفضائية <span class="mr-1 px-1.5 py-0.5 rounded-full bg-slate-800 text-[11px]">8</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="arcgis-rs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Lightbox / Analytical Briefing Modal -->
+  <div id="artifact-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-6 bg-navy-950/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-3xl bg-navy-900 border border-slate-700 rounded-3xl shadow-2xl overflow-hidden text-white max-h-[92vh] flex flex-col">
+      <!-- Modal Top Visual Header -->
+      <div id="modal-visual-header" class="relative h-48 sm:h-56 w-full flex items-center justify-center overflow-hidden border-b border-slate-800">
+        <!-- Close Button -->
+        <button type="button" id="modal-close-btn" aria-label="إغلاق النافذة" class="absolute top-4 left-4 z-20 w-10 h-10 rounded-full bg-navy-950/80 hover:bg-rose-600 text-white border border-slate-600 flex items-center justify-center transition cursor-pointer">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+        <!-- Badges overlay -->
+        <div class="absolute top-4 right-4 z-20 flex flex-wrap items-center gap-2">
+          <span id="modal-category-badge" class="text-xs font-extrabold px-3 py-1 rounded-full"></span>
+          <span id="modal-filename-badge" dir="ltr" class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-navy-950/85 text-slate-200 border border-slate-600"></span>
+        </div>
+        <!-- Dynamic SVG Visual -->
+        <div id="modal-svg-container" class="w-full h-full flex items-center justify-center"></div>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-5">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2 text-xs text-tealbrand-300 font-semibold">
+            <i class="fa-solid fa-location-dot text-amberbrand-400"></i>
+            <span id="modal-location"></span>
+          </div>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-black text-white leading-snug"></h3>
+        </div>
+
+        <div class="bg-navy-950/80 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-2">
+          <div class="text-xs font-bold text-amberbrand-400 uppercase tracking-wider">
+            <i class="fa-solid fa-file-lines ml-1"></i>الموجز التحليلي الاستشاري
+          </div>
+          <p id="modal-description" class="text-sm sm:text-base text-slate-200 leading-relaxed"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-navy-950/70 border border-slate-800 rounded-2xl p-4 space-y-1.5">
+            <div class="text-xs font-bold text-tealbrand-400">
+              <i class="fa-solid fa-microscope ml-1"></i>منهجية الاستشعار عن بُعد / GIS
+            </div>
+            <p id="modal-methodology" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+          </div>
+          <div class="bg-navy-950/70 border border-slate-800 rounded-2xl p-4 space-y-1.5">
+            <div class="text-xs font-bold text-amberbrand-400">
+              <i class="fa-solid fa-compass-drafting ml-1"></i>الملاحظات الفنية والتوصية الهندسية
+            </div>
+            <p id="modal-notes" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800">
+          <div id="modal-tags" class="flex flex-wrap items-center gap-2"></div>
+          <button type="button" id="modal-close-footer" class="px-5 py-2.5 rounded-xl bg-tealbrand-600 hover:bg-tealbrand-500 text-white text-sm font-bold transition cursor-pointer">
+            إغلاق العرض
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Priority Sites & Segments Data Tables with Interactive Filtering -->
+  <section id="data-explorer" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-amberbrand-700 bg-amberbrand-100 px-3 py-1 rounded-full">
+          البيانات التحليلية التفاعلية
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-navy-950 mt-2">
+          جداول مواقع الأولوية ومقاطع التباطؤ
+        </h2>
+      </div>
+
+      <!-- Interactive Tabs -->
+      <div class="inline-flex bg-slate-200/90 p-1.5 rounded-xl border border-slate-300/70 self-start md:self-auto">
+        <button type="button" data-tab="sites-panel" class="tab-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer">
+          <i class="fa-solid fa-location-dot ml-1.5"></i>مواقع الأولوية (5 نقاط)
+        </button>
+        <button type="button" data-tab="segments-panel" class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:text-navy-950 transition cursor-pointer">
+          <i class="fa-solid fa-gauge-simple-high ml-1.5"></i>مقاطع التباطؤ (7 مقاطع)
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB 1: Priority Sites Table -->
+    <div id="sites-panel" class="tab-panel bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-5 border-b border-slate-200 bg-slate-50/70 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-navy-950">مصفوفة مواقع الأولوية لجيوب الطوارئ</h3>
+          <p class="text-xs sm:text-sm text-slate-600">
+            تقييم الأولوية من 3 وملاحظات التصميم الهندسي — اضغط «تركيز على الخريطة» لتحديد الموقع مباشرة.
+          </p>
+        </div>
+
+        <!-- Filters for Sites -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input type="text" id="site-search" placeholder="بحث باسم الموقع أو الملاحظة..." class="pr-8 pl-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand-500 w-56 sm:w-64" />
+          </div>
+          <select id="site-score-filter" class="px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-tealbrand-500">
+            <option value="all">كل الدرجات (0–3)</option>
+            <option value="3">أولوية قصوى (3 / 3)</option>
+            <option value="1">أولوية (1 / 3)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-right border-collapse">
+          <thead>
+            <tr class="bg-navy-900 text-white text-xs sm:text-sm">
+              <th class="py-3.5 px-4 font-bold">الموقع</th>
+              <th class="py-3.5 px-4 font-bold text-center">درجة الأولوية</th>
+              <th class="py-3.5 px-4 font-bold">ملاحظة التصميم الهندسي</th>
+              <th class="py-3.5 px-4 font-bold">الإحداثيات (Lat, Lon)</th>
+              <th class="py-3.5 px-4 font-bold text-center">إجراء الخريطة</th>
+            </tr>
+          </thead>
+          <tbody id="sites-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 2: Traffic Segments Table -->
+    <div id="segments-panel" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-5 border-b border-slate-200 bg-slate-50/70 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-navy-950">تحليل مقاطع التباطؤ وزمن التأخير (مقارنة بـ 90 كم/س)</h3>
+          <p class="text-xs sm:text-sm text-slate-600">
+            نطاقات السرعة ومتوسطها ونسبة الانخفاض عن 90 كم/س وزمن التأخير التقديري بالدقائق في الاتجاهين.
+          </p>
+        </div>
+
+        <!-- Filters for Segments -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input type="text" id="seg-search" placeholder="بحث باسم المقطع..." class="pr-8 pl-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand-500 w-52 sm:w-60" />
+          </div>
+          <select id="seg-dir-filter" class="px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-tealbrand-500">
+            <option value="all">كل الاتجاهات</option>
+            <option value="N-S">شمال ← جنوب (N-S)</option>
+            <option value="S-N">جنوب ← شمال (S-N)</option>
+          </select>
+          <select id="seg-delay-filter" class="px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-tealbrand-500">
+            <option value="all">كل مستويات التأخير</option>
+            <option value="high">تأخير مرتفع (≥ 10 دقائق)</option>
+            <option value="medium">تأخير متوسط (5 – 9.9 دقائق)</option>
+            <option value="low">تأخير أقل (&lt; 5 دقائق)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-right border-collapse">
+          <thead>
+            <tr class="bg-navy-900 text-white text-xs sm:text-sm">
+              <th class="py-3.5 px-4 font-bold">المقطع المروري</th>
+              <th class="py-3.5 px-4 font-bold text-center">الاتجاه</th>
+              <th class="py-3.5 px-4 font-bold text-center">نطاق السرعة (كم/س)</th>
+              <th class="py-3.5 px-4 font-bold text-center">نسبة الانخفاض (عن 90)</th>
+              <th class="py-3.5 px-4 font-bold text-center">التأخير المقدر</th>
+              <th class="py-3.5 px-4 font-bold text-center">إجراء الخريطة</th>
+            </tr>
+          </thead>
+          <tbody id="segments-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phased Implementation Roadmap Section -->
+  <section id="roadmap" class="py-16 bg-navy-950 text-white border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="max-w-3xl">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-amberbrand-400 bg-amberbrand-500/15 border border-amberbrand-500/30 px-3 py-1 rounded-full">
+          خطة التنفيذ والتطوير المرحلي
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white mt-3">
+          خارطة طريق تنفيذ المبادرة
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base mt-2">
+          الانتقال المنضبط من التحقق المكاني والبياني إلى المشروع التجريبي في النقاط الأعلى أولوية ثم التوسع وقياس الأثر.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Phase 1 -->
+        <div class="bg-navy-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-tealbrand-500/20 text-tealbrand-300">المرحلة الأولى</span>
+              <span class="text-xs text-slate-400 font-semibold">الأساس البياني والمكاني</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-white mb-3">تدقيق البيانات وإضافة الكثافة الكمية</h3>
+            <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed">
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check-circle text-tealbrand-400 mt-1 shrink-0"></i>
+                <span>مراجعة وتصحيح الإحداثيات ذات الانحراف عن محور الطريق ومطابقتها مع الطبقات المكانية.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check-circle text-tealbrand-400 mt-1 shrink-0"></i>
+                <span>دمج بيانات الكثافة السكانية الكمية ونطاقات التأثير حول المواقع لتعزيز دقة التقييم.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check-circle text-tealbrand-400 mt-1 shrink-0"></i>
+                <span>استكمال التدقيق الهندسي لمسارات الخدمة والجدران الاستنادية قبل التنفيذ الميداني.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800 text-xs text-tealbrand-300 font-bold">
+            المخرج: قاعدة بيانات مكانية وهندسية معتمدة
+          </div>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="bg-navy-900 border-2 border-amberbrand-500/60 rounded-2xl p-6 flex flex-col justify-between shadow-lg shadow-amberbrand-950/30">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-amberbrand-500/20 text-amberbrand-300">المرحلة الثانية (Pilot)</span>
+              <span class="text-xs text-amberbrand-300 font-semibold">أولوية 3 / 3</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-white mb-3">المشروع التجريبي على المواقع الأعلى أولوية</h3>
+            <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed">
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check-circle text-amberbrand-400 mt-1 shrink-0"></i>
+                <span>تنفيذ الجيوب الذكية (30 م × 3.5 م) ومنصات السحب في المواقع الأربعة ذات الدرجة 3/3 (خريص، نفق المعذر، مخرج النفق الجنوبي/الوشم، وتقاطع الدائري الشمالي/كافد).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check-circle text-amberbrand-400 mt-1 shrink-0"></i>
+                <span>تشغيل دورة الاستجابة الرباعية (رصد، إغلاق المسار الأيمن، تمدد المنصة والسحب، نقل بالسطحة) خلال الذروتين.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800 text-xs text-amberbrand-300 font-bold">
+            المخرج: تجربة ميدانية مقاسة في النقاط الأشد اختناقاً
+          </div>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="bg-navy-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-tealbrand-500/20 text-tealbrand-300">المرحلة الثالثة</span>
+              <span class="text-xs text-slate-400 font-semibold">التوسع وقياس الأثر</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-white mb-3">التعميم ومعالجة المقاطع الأعلى تأخيراً</h3>
+            <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed">
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check-circle text-tealbrand-400 mt-1 shrink-0"></i>
+                <span>توسيع نطاق الحلول لتشمل المقاطع ذات التأخير الأعلى مثل العليا وطريق الملك عبدالله (19.2 دقيقة) والنفق الأوسط (12.5 دقيقة).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check-circle text-tealbrand-400 mt-1 shrink-0"></i>
+                <span>تقييم الأثر الفعلي عبر تحسن متوسط السرعة، وتقليص زمن التأخير، وسرعة إخلاء المركبات المتعطلة.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800 text-xs text-tealbrand-300 font-bold">
+            المخرج: منظومة متكاملة قابلة للتعميم على المحاور الكبرى
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Note -->
+      <div class="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div>
+          ملف أعمال مبادرة الاستجابة السريعة وجيوب الطوارئ الذكية — طريق الملك فهد، الرياض.
+        </div>
+        <div>
+          السرعة المرجعية المعتمدة في التحليل: <strong class="text-slate-200">90 كم/س</strong> • أبعاد الجيب: <strong class="text-slate-200">30 م × 3.5 م</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    /**
+     * King Fahd Road Initiative Dataset:
+     * Road polylines (NB & SB), 7 traffic bottleneck segments, 5 priority sites,
+     * 16 exits, and extra attraction & proposed conveyor sites.
+     */
+    const KING_FAHD_DATA = {
+      road: [
+        [[24.580686951, 46.703576098], [24.581319221, 46.704047335], [24.582851118, 46.704788662], [24.584187839, 46.705288119], [24.584625942, 46.705394485], [24.586302731, 46.705536499], [24.588538439, 46.705242668], [24.597181356, 46.703177183], [24.598127639, 46.703196367], [24.599259739, 46.70345339], [24.600158144, 46.703883652], [24.60162777, 46.704963118], [24.603666709, 46.706348971], [24.605184761, 46.706887752], [24.607396025, 46.707174171], [24.612686412, 46.706988954], [24.617233939, 46.70672486], [24.622152529, 46.706001984], [24.628813066, 46.705044973], [24.634181426, 46.704346658], [24.637136811, 46.704004832], [24.640144705, 46.703663795], [24.645527134, 46.703101226], [24.649744815, 46.70242678], [24.65443996, 46.701798919], [24.662927346, 46.700483925], [24.663941231, 46.700230266], [24.664460186, 46.700001679], [24.665069009, 46.699577493], [24.666282239, 46.698251588], [24.667924546, 46.696291422], [24.671223641, 46.692781418], [24.673599237, 46.691463507], [24.675786227, 46.690441524], [24.694544769, 46.680849056], [24.711907994, 46.672175307], [24.727816677, 46.66424508], [24.744302594, 46.655746364], [24.753503517, 46.651242741], [24.756810746, 46.649526038], [24.761082887, 46.647304542], [24.766334662, 46.64474458], [24.777077851, 46.639229302], [24.786317876, 46.634576948], [24.793526597, 46.630902055], [24.810035921, 46.622636745], [24.823564192, 46.615953806], [24.827945804, 46.613525416], [24.868986558, 46.592776167], [24.880054363, 46.587128093], [24.88285551, 46.585659104], [24.887903819, 46.583228156], [24.891536913, 46.581307128], [24.898346335, 46.577821186], [24.918736804, 46.567511506], [24.92555561, 46.564059582], [24.935912462, 46.558813226], [24.939160081, 46.55715151], [24.942248427, 46.555598683], [24.945976873, 46.553664403]],
+        [[24.945912705, 46.553519841], [24.944311391, 46.55434939], [24.94126419, 46.555919151], [24.940510879, 46.556268485], [24.939922318, 46.556568988], [24.936037267, 46.558521554], [24.929226591, 46.561898697], [24.869059011, 46.592380364], [24.842675384, 46.605859752], [24.839611239, 46.607438071], [24.83096716, 46.611786305], [24.827290223, 46.613668211], [24.822532401, 46.616237926], [24.819165547, 46.617890902], [24.814465984, 46.620146269], [24.8099576, 46.622358475], [24.804715011, 46.625087537], [24.794524495, 46.630144474], [24.778015314, 46.638458795], [24.763466054, 46.645816035], [24.745214065, 46.655004123], [24.725550783, 46.664987399], [24.696021891, 46.67996933], [24.680934731, 46.687488909], [24.678740921, 46.688612142], [24.67662852, 46.68971417], [24.675025927, 46.690554762], [24.672706975, 46.691572323], [24.671861647, 46.692191877], [24.671328625, 46.692468087], [24.670738311, 46.692976593], [24.670069972, 46.693672128], [24.668322152, 46.695508217], [24.667085803, 46.697010732], [24.665745127, 46.698622425], [24.665290277, 46.699085673], [24.665076156, 46.699293335], [24.664734411, 46.699557572], [24.664436679, 46.699752624], [24.664131225, 46.69996228], [24.663770726, 46.700085415], [24.663486441, 46.700200561], [24.662934197, 46.70030905], [24.662196114, 46.700422426], [24.65834824, 46.701035867], [24.650992234, 46.701977044], [24.644233728, 46.702944181], [24.63826071, 46.70363538], [24.635111038, 46.703965922], [24.631238061, 46.704466547], [24.623396103, 46.705662141], [24.617631969, 46.706393684], [24.61588006, 46.706583691], [24.614211936, 46.706680381], [24.60800719, 46.70696951], [24.606652734, 46.706871014], [24.60589528, 46.706779947], [24.605338179, 46.706694496], [24.604733024, 46.706456147], [24.603817116, 46.70607276], [24.602467842, 46.705327009], [24.60061656, 46.70386991], [24.599518659, 46.703314508], [24.598544438, 46.703071661], [24.597629804, 46.702881552], [24.595909301, 46.702964748], [24.592710313, 46.703739143], [24.589198609, 46.704490175], [24.587228078, 46.704899923], [24.586218615, 46.705035843], [24.585471263, 46.704972882], [24.584717771, 46.704886313], [24.583771039, 46.704605238], [24.582483833, 46.704197346], [24.581531977, 46.703722891], [24.580958407, 46.703365362]],
+        [[24.6715, 46.6935]],
+        [[24.6845, 46.6865]],
+        [[24.6425, 46.7085]],
+        [[24.7565, 46.6495]],
+        [[24.7025, 46.678]]
+      ],
+      segs: [
+        {
+          id: 'NS-1',
+          dir: 'N-S',
+          name: 'مدخل كافد والدائري الشمالي',
+          vmin: 20,
+          vmax: 30,
+          delay: 4.4,
+          pts: [[24.768593801489807, 46.64322304615095], [24.763466054, 46.645816035], [24.747862267799228, 46.653671012380585]]
+        },
+        {
+          id: 'NS-2',
+          dir: 'N-S',
+          name: 'قلب العليا (العروبة - التحلية)',
+          vmin: 15,
+          vmax: 25,
+          delay: 4.4,
+          pts: [[24.6911611258536, 46.68239197995658], [24.680934731, 46.687488908999995], [24.678740921, 46.688612142], [24.67662852, 46.68971417], [24.6757247688937, 46.69018820548496]]
+        },
+        {
+          id: 'NS-3',
+          dir: 'N-S',
+          name: 'المعذر - خريص',
+          vmin: 10,
+          vmax: 15,
+          delay: 9.6,
+          pts: [[24.684815434787563, 46.68555473061877], [24.680934731, 46.687488908999995], [24.678740921, 46.688612142], [24.67662852, 46.68971417], [24.675025927, 46.690554762], [24.672706975, 46.691572322999995], [24.671861647, 46.692191877], [24.671328625000005, 46.692468087], [24.670738311, 46.692976593], [24.670069972, 46.693672127999996], [24.668322152, 46.695508217], [24.667085803, 46.69701073200001], [24.667051602572958, 46.6970518460267]]
+        },
+        {
+          id: 'NS-4',
+          dir: 'N-S',
+          name: 'جنوب النفق والوشم',
+          vmin: 15,
+          vmax: 20,
+          delay: 4.2,
+          pts: [[24.66517618486578, 46.69919632352366], [24.665076156, 46.699293335], [24.664734410999998, 46.69955757200001], [24.664436679, 46.699752624], [24.664131225, 46.69996228], [24.663770726, 46.700085415], [24.663486441, 46.700200561], [24.662934197000002, 46.70030905], [24.662196114, 46.70042242600001], [24.65834824, 46.701035866999995], [24.651826587567044, 46.70187029117963]]
+        },
+        {
+          id: 'SN-2',
+          dir: 'S-N',
+          name: 'النفق الأوسط (عسير - خريص - المعذر)',
+          vmin: 15,
+          vmax: 25,
+          delay: 12.5,
+          pts: [[24.641523629187336, 46.703519670479054], [24.645527134, 46.703101225999994], [24.649744815, 46.70242678], [24.654439959999998, 46.701798919], [24.662927346000004, 46.700483925], [24.663941231, 46.700230266], [24.664460186, 46.700001679], [24.665069009, 46.699577493], [24.666282239, 46.698251588], [24.667924546, 46.696291422], [24.671223641, 46.692781418], [24.673599237, 46.691463507], [24.675786227, 46.690441524], [24.685447582476517, 46.68550104177888]]
+        },
+        {
+          id: 'SN-3',
+          dir: 'S-N',
+          name: 'العليا وطريق الملك عبدالله',
+          vmin: 10,
+          vmax: 15,
+          delay: 19.2,
+          pts: [[24.693520615666866, 46.68137277250607], [24.694544768999997, 46.680849056], [24.711907994, 46.672175306999996], [24.727816677, 46.66424508], [24.73167995758195, 46.6622535059496]]
+        },
+        {
+          id: 'SN-4',
+          dir: 'S-N',
+          name: 'الدائري الشمالي وأنس بن مالك',
+          vmin: 20,
+          vmax: 30,
+          delay: 7.1,
+          pts: [[24.75199276153346, 46.65198221823141], [24.753503517, 46.651242741], [24.756810746, 46.64952603799999], [24.761082887, 46.647304542], [24.766334662, 46.64474458], [24.777077851, 46.639229302], [24.785428995166946, 46.63502449963533]]
+        }
+      ],
+      extra: [
+        { kind: 'a', name: 'كافد: أبراج ومترو', lat: 24.76744, lon: 46.64306, note: 'مركز جذب' },
+        { kind: 'a', name: 'وزارة الصناعة والثروة المعدنية', lat: 24.73684, lon: 46.65896, note: 'مركز جذب' },
+        { kind: 'a', name: 'مركز جذب جنوب النفق', lat: 24.6425, lon: 46.7085, note: 'حدده صاحب الدراسة' },
+        { kind: 'a', name: 'تقاطع مكة: حركة متجهة لطريق مكة', lat: 24.6715, lon: 46.6935, note: 'مركز جذب' },
+        { kind: 'b', name: 'سير مقترح عند وزارة الصناعة', lat: 24.7364, lon: 46.6597, note: 'في الاتجاهين، موقع تقريبي' },
+        { kind: 'b', name: 'سير مقترح قرب معبر المشاة جنوب النفق', lat: 24.65, lon: 46.7018, note: 'في الاتجاهين، موقع تقريبي' }
+      ],
+      pri: [
+        { name: 'تقاطع مكة المكرمة (خريص)', lat: 24.6715, lon: 46.6935, score: 3, note: 'اقتطاع مسار' },
+        { name: 'مدخل نفق المعذر', lat: 24.6845, lon: 46.6865, score: 3, note: 'جدران استناد: الجيب قبل مدخل النفق' },
+        { name: 'مخرج النفق الجنوبي (الوشم)', lat: 24.6425, lon: 46.7085, score: 3, note: 'اندماج مع مسارات الخدمة: الجيب بعد الاندماج' },
+        { name: 'تقاطع الدائري الشمالي (كافد)', lat: 24.7565, lon: 46.6495, score: 3, note: 'تداخل مسارات' },
+        { name: 'قبل تقاطع العروبة', lat: 24.7025, lon: 46.678, score: 1, note: 'موجة تباطؤ من النفق' }
+      ],
+      exits: [
+        { name: 'طريق الدائري الجنوبي', en: 'Southern Ring Road', lat: 24.58251, lon: 46.70463 },
+        { name: 'شارع السويدي العام', en: 'Al Suwaidi General Street', lat: 24.59784, lon: 46.70319 },
+        { name: 'شارع الأمير فيصل بن تركي', en: 'Prince Faisal Bin Turki Street', lat: 24.634, lon: 46.70437 },
+        { name: 'شارع الوشم', en: 'Al Washm Street', lat: 24.64732, lon: 46.70282 },
+        { name: 'شارع المعذر', en: 'Al Maather Street', lat: 24.66851, lon: 46.69531 },
+        { name: 'طريق خريص', en: 'Khurais Road', lat: 24.68041, lon: 46.68808 },
+        { name: 'شارع التحلية', en: 'Prince Muhammad Bin Abdulaziz St', lat: 24.69559, lon: 46.68033 },
+        { name: 'طريق العروبة', en: 'Al Urubah Road', lat: 24.7104, lon: 46.67293 },
+        { name: 'طريق الملك عبدالله', en: 'King Abdullah Road', lat: 24.72518, lon: 46.66556 },
+        { name: 'طريق الإمام سعود بن عبدالعزيز', en: 'Imam Saud Bin Abdulaziz Road', lat: 24.74, lon: 46.65797 },
+        { name: 'طريق الدائري الشمالي', en: 'Northern Ring Road', lat: 24.75483, lon: 46.65055 },
+        { name: 'طريق التخصصي', en: 'Imam Saud Bin Mohammed Bin Muqrin Rd', lat: 24.77015, lon: 46.64279 },
+        { name: 'طريق الإمام سعود بن فيصل', en: 'Imam Saud Bin Faisal Road', lat: 24.78517, lon: 46.63515 },
+        { name: 'طريق أنس بن مالك', en: 'Anas Bin Malik Road', lat: 24.80002, lon: 46.62765 },
+        { name: 'طريق الملك سلمان بن عبدالعزيز', en: 'King Salman Bin Abdulaziz Road', lat: 24.81512, lon: 46.62012 },
+        { name: 'مخرج بنبان', en: 'Banban Exit', lat: 24.89121, lon: 46.58148 }
+      ]
+    };
+
+    // Map state & layer references
+    let mapInstance = null;
+    let layerGroups = {};
+    let roadBounds = null;
+    const priorityMarkers = [];
+    const segmentPolylines = {};
+
+    function getSegmentColor(seg) {
+      const avg = (seg.vmin + seg.vmax) / 2;
+      if (avg <= 15) return '#c62828';
+      if (avg <= 20) return '#ef6c00';
+      return '#f9a825';
+    }
+
+    function getSpeedDropPercent(seg) {
+      const avg = (seg.vmin + seg.vmax) / 2;
+      const drop = (1 - avg / 90) * 100;
+      return Math.max(0, drop).toFixed(1);
+    }
+
+    function updateFocusBanner(text) {
+      const el = document.getElementById('focus-status-text');
+      if (el) el.textContent = text;
+    }
+
+    function scrollToMapAndFocus(latlng, bounds, popupTarget, labelText) {
+      const section = document.getElementById('live-map-section');
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      setTimeout(() => {
+        if (!mapInstance) return;
+        mapInstance.invalidateSize();
+        if (bounds) {
+          mapInstance.fitBounds(bounds, { padding: [50, 50], maxZoom: 16 });
+        } else if (latlng) {
+          mapInstance.setView(latlng, 16, { animate: true });
+        }
+        if (popupTarget && typeof popupTarget.openPopup === 'function') {
+          popupTarget.openPopup();
+        }
+        updateFocusBanner(labelText);
+      }, 320);
+    }
+
+    function initLiveMap() {
+      const streetLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 19,
+        attribution: 'Esri World Street Map'
+      });
+
+      const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 19,
+        attribution: 'Esri World Imagery'
+      });
+
+      mapInstance = L.map('live-map', {
+        layers: [streetLayer],
+        zoomControl: true
+      });
+
+      // Layer groups matching all required layers
+      const gRoad = L.layerGroup();
+      const gNS = L.layerGroup();
+      const gSN = L.layerGroup();
+      const gPri = L.layerGroup();
+      const gExits = L.layerGroup();
+      const gAttractions = L.layerGroup();
+      const gProposed = L.layerGroup();
+
+      layerGroups = {
+        road: gRoad,
+        ns: gNS,
+        sn: gSN,
+        pri: gPri,
+        exits: gExits,
+        attractions: gAttractions,
+        proposed: gProposed
+      };
+
+      // 1. Road polyline
+      const validRoadPolys = KING_FAHD_DATA.road.filter(arr => Array.isArray(arr) && arr.length > 1);
+      validRoadPolys.forEach(coords => {
+        L.polyline(coords, {
+          color: '#1e293b',
+          weight: 3.5,
+          opacity: 0.85
+        }).bindPopup('<b>محور طريق الملك فهد الرئيسي</b><br>مسار مرجعي (~44 كم لكل اتجاه)').addTo(gRoad);
+      });
+      gRoad.addTo(mapInstance);
+
+      // 2. North-South & South-North segments
+      KING_FAHD_DATA.segs.forEach(seg => {
+        const dropPct = getSpeedDropPercent(seg);
+        const dirAr = seg.dir === 'N-S' ? 'شمال ← جنوب (N-S)' : 'جنوب ← شمال (S-N)';
+        const poly = L.polyline(seg.pts, {
+          color: getSegmentColor(seg),
+          weight: 8,
+          opacity: 0.88
+        }).bindPopup(
+          `<b>${seg.name}</b><br>` +
+          `<span style="color:#475569">الاتجاه:</span> ${dirAr}<br>` +
+          `<span style="color:#475569">نطاق السرعة:</span> <b>${seg.vmin}–${seg.vmax} كم/س</b><br>` +
+          `<span style="color:#475569">نسبة الانخفاض (عن 90 كم/س):</span> <b style="color:#b91c1c">${dropPct}%</b><br>` +
+          `<span style="color:#475569">التأخير المقدر:</span> <b style="color:#b91c1c">${seg.delay} دقيقة</b>`
+        );
+
+        if (seg.dir === 'N-S') {
+          poly.addTo(gNS);
+        } else {
+          poly.addTo(gSN);
+        }
+        segmentPolylines[seg.id] = { layer: poly, seg };
+      });
+      gNS.addTo(mapInstance);
+      gSN.addTo(mapInstance);
+
+      // 3. Priority sites
+      KING_FAHD_DATA.pri.forEach((p, idx) => {
+        const marker = L.circleMarker([p.lat, p.lon], {
+          radius: 10,
+          color: '#fbbf24',
+          weight: 3,
+          fillColor: '#0f172a',
+          fillOpacity: 1
+        }).bindPopup(
+          `<b>${p.name}</b><br>` +
+          `<span style="color:#475569">درجة الأولوية:</span> <b>${p.score} من 3</b><br>` +
+          `<span style="color:#475569">التصميم الهندسي:</span> ${p.note}<br>` +
+          `<span style="color:#64748b;font-size:11px" dir="ltr">${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}</span>`
+        ).addTo(gPri);
+
+        priorityMarkers[idx] = { marker, site: p };
+      });
+      gPri.addTo(mapInstance);
+
+      // 4. 16 Exits
+      KING_FAHD_DATA.exits.forEach(ex => {
+        L.circleMarker([ex.lat, ex.lon], {
+          radius: 5.5,
+          color: '#ffffff',
+          weight: 1.5,
+          fillColor: '#475569',
+          fillOpacity: 0.95
+        }).bindPopup(
+          `<b>${ex.name}</b><br>` +
+          `<span dir="ltr" style="color:#64748b;font-size:12px">${ex.en}</span>`
+        ).addTo(gExits);
+      });
+      gExits.addTo(mapInstance);
+
+      // 5. Attraction centers (kind === 'a') & Proposed conveyor sites (kind === 'b')
+      KING_FAHD_DATA.extra.forEach(pt => {
+        const isAttraction = pt.kind === 'a';
+        const marker = L.circleMarker([pt.lat, pt.lon], {
+          radius: 8,
+          color: isAttraction ? '#ffffff' : '#0f172a',
+          weight: 1.5,
+          fillColor: isAttraction ? '#db2777' : '#f59e0b',
+          fillOpacity: 0.95
+        }).bindPopup(
+          `<b>${pt.name}</b><br>` +
+          `<span>${pt.note}</span>`
+        );
+
+        if (isAttraction) {
+          marker.addTo(gAttractions);
+        } else {
+          marker.addTo(gProposed);
+        }
+      });
+      gAttractions.addTo(mapInstance);
+      gProposed.addTo(mapInstance);
+
+      // Layer control (Base maps + Overlays)
+      const baseMaps = {
+        'خريطة الشوارع': streetLayer,
+        'قمر صناعي': satelliteLayer
+      };
+
+      const overlayMaps = {
+        'مسار الطريق الرئيسي': gRoad,
+        'مقاطع شمال ← جنوب (N-S)': gNS,
+        'مقاطع جنوب ← شمال (S-N)': gSN,
+        'مواقع الأولوية (0–3)': gPri,
+        'المخارج الرئيسية (16)': gExits,
+        'مراكز الجذب': gAttractions,
+        'مواقع السير المقترحة': gProposed
+      };
+
+      L.control.layers(baseMaps, overlayMaps, { collapsed: false }).addTo(mapInstance);
+
+      // Legend control
+      const legend = L.control({ position: 'bottomleft' });
+      legend.onAdd = function () {
+        const div = L.DomUtil.create('div', 'map-legend-box');
+        div.innerHTML =
+          '<div style="font-weight:800;margin-bottom:4px;color:#0f172a">دليل متوسط سرعة المقاطع</div>' +
+          '<div><span class="map-legend-swatch" style="background:#c62828"></span>متوسط ≤ 15 كم/س</div>' +
+          '<div><span class="map-legend-swatch" style="background:#ef6c00"></span>متوسط 15–20 كم/س</div>' +
+          '<div><span class="map-legend-swatch" style="background:#f9a825"></span>متوسط &gt; 20 كم/س</div>' +
+          '<hr style="margin:6px 0;border:0;border-top:1px solid #e2e8f0">' +
+          '<div style="font-weight:700;margin-bottom:3px;color:#0f172a">النقاط والمواقع</div>' +
+          '<div><span class="map-dot-swatch" style="background:#0f172a;border:2px solid #fbbf24"></span>مواقع الأولوية</div>' +
+          '<div><span class="map-dot-swatch" style="background:#db2777;border:1.5px solid #fff"></span>مراكز الجذب</div>' +
+          '<div><span class="map-dot-swatch" style="background:#f59e0b;border:1.5px solid #0f172a"></span>مواقع السير المقترحة</div>' +
+          '<div><span class="map-dot-swatch" style="background:#475569;border:1.5px solid #fff"></span>مخارج الطريق (16)</div>';
+        return div;
+      };
+      legend.addTo(mapInstance);
+
+      // Fit initial bounds to road corridor
+      const flatRoadCoords = KING_FAHD_DATA.road.flat().filter(pt => Array.isArray(pt) && pt.length === 2);
+      if (flatRoadCoords.length > 0) {
+        roadBounds = L.polyline(flatRoadCoords).getBounds();
+        mapInstance.fitBounds(roadBounds, { padding: [24, 24] });
+      }
+
+      // Render quick focus chips for priority sites
+      renderQuickFocusChips();
+
+      // Toolbar button handlers
+      document.getElementById('btn-fit-road').addEventListener('click', () => {
+        if (roadBounds) {
+          mapInstance.fitBounds(roadBounds, { padding: [24, 24] });
+          updateFocusBanner('العرض الشامل لمساري طريق الملك فهد (~44 كم لكل اتجاه).');
+        }
+      });
+
+      document.getElementById('btn-toggle-all-layers').addEventListener('click', () => {
+        Object.values(layerGroups).forEach(group => {
+          if (!mapInstance.hasLayer(group)) {
+            mapInstance.addLayer(group);
+          }
+        });
+        updateFocusBanner('تم تفعيل وإظهار جميع الطبقات الجغرافية على الخريطة.');
+      });
+    }
+
+    function renderQuickFocusChips() {
+      const container = document.getElementById('quick-focus-chips');
+      if (!container) return;
+      container.innerHTML = '';
+
+      priorityMarkers.forEach(({ marker, site }) => {
+        const btn = document.createElement('button');
+        const isTop = site.score === 3;
+        btn.type = 'button';
+        btn.className = `px-3 py-1.5 rounded-full font-bold transition cursor-pointer border ${
+          isTop
+            ? 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-600 hover:text-white'
+            : 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-500 hover:text-white'
+        }`;
+        btn.innerHTML = `<i class="fa-solid fa-location-crosshairs ml-1"></i>${site.name} (${site.score}/3)`;
+        btn.addEventListener('click', () => {
+          if (!mapInstance.hasLayer(layerGroups.pri)) {
+            mapInstance.addLayer(layerGroups.pri);
+          }
+          scrollToMapAndFocus(
+            [site.lat, site.lon],
+            null,
+            marker,
+            `التركيز على موقع الأولوية: ${site.name} — الدرجة (${site.score}/3) | ${site.note}`
+          );
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    /**
+     * Render & Filter Priority Sites Table
+     */
+    function renderSitesTable() {
+      const tbody = document.getElementById('sites-table-body');
+      const searchVal = (document.getElementById('site-search').value || '').trim().toLowerCase();
+      const scoreFilter = document.getElementById('site-score-filter').value;
+
+      const filtered = KING_FAHD_DATA.pri
+        .map((site, idx) => ({ site, idx }))
+        .filter(({ site }) => {
+          const matchesScore = scoreFilter === 'all' || String(site.score) === scoreFilter;
+          const matchesSearch =
+            !searchVal ||
+            site.name.toLowerCase().includes(searchVal) ||
+            site.note.toLowerCase().includes(searchVal);
+          return matchesScore && matchesSearch;
+        });
+
+      tbody.innerHTML = '';
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-8 px-4 text-center text-slate-500 font-semibold">
+              لا توجد مواقع مطابقة لمعايير البحث أو التصفية الحالية.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      filtered.forEach(({ site, idx }) => {
+        const isTopPriority = site.score >= 3;
+        const badgeClass = isTopPriority
+          ? 'bg-rose-100 text-rose-800 border border-rose-200'
+          : 'bg-amber-100 text-amber-800 border border-amber-200';
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-tealbrand-50/40 transition';
+        tr.innerHTML = `
+          <td class="py-3.5 px-4 font-bold text-navy-950">${site.name}</td>
+          <td class="py-3.5 px-4 text-center">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold ${badgeClass}">
+              ${site.score} / 3 ${isTopPriority ? '(أولوية قصوى)' : ''}
+            </span>
+          </td>
+          <td class="py-3.5 px-4 text-slate-700">${site.note}</td>
+          <td class="py-3.5 px-4 font-mono text-xs text-slate-600" dir="ltr">${site.lat.toFixed(4)}, ${site.lon.toFixed(4)}</td>
+          <td class="py-3.5 px-4 text-center">
+            <button type="button" class="focus-site-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-tealbrand-600 text-white text-xs font-bold transition cursor-pointer">
+              <i class="fa-solid fa-map-pin"></i>
+              <span>تركيز على الخريطة</span>
+            </button>
+          </td>
+        `;
+
+        tr.querySelector('.focus-site-btn').addEventListener('click', () => {
+          if (!mapInstance.hasLayer(layerGroups.pri)) {
+            mapInstance.addLayer(layerGroups.pri);
+          }
+          const targetMarker = priorityMarkers[idx] ? priorityMarkers[idx].marker : null;
+          scrollToMapAndFocus(
+            [site.lat, site.lon],
+            null,
+            targetMarker,
+            `التركيز على موقع الأولوية: ${site.name} — الدرجة (${site.score}/3) | ${site.note}`
+          );
+        });
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    /**
+     * Render & Filter Traffic Segments Table
+     */
+    function renderSegmentsTable() {
+      const tbody = document.getElementById('segments-table-body');
+      const searchVal = (document.getElementById('seg-search').value || '').trim().toLowerCase();
+      const dirFilter = document.getElementById('seg-dir-filter').value;
+      const delayFilter = document.getElementById('seg-delay-filter').value;
+
+      const filtered = KING_FAHD_DATA.segs.filter(seg => {
+        const matchesDir = dirFilter === 'all' || seg.dir === dirFilter;
+        const matchesSearch =
+          !searchVal ||
+          seg.name.toLowerCase().includes(searchVal) ||
+          seg.id.toLowerCase().includes(searchVal);
+
+        let matchesDelay = true;
+        if (delayFilter === 'high') matchesDelay = seg.delay >= 10;
+        else if (delayFilter === 'medium') matchesDelay = seg.delay >= 5 && seg.delay < 10;
+        else if (delayFilter === 'low') matchesDelay = seg.delay < 5;
+
+        return matchesDir && matchesSearch && matchesDelay;
+      });
+
+      tbody.innerHTML = '';
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-8 px-4 text-center text-slate-500 font-semibold">
+              لا توجد مقاطع مرورية مطابقة لمعايير التصفية الحالية.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      filtered.forEach(seg => {
+        const dropPct = getSpeedDropPercent(seg);
+        const avgSpeed = ((seg.vmin + seg.vmax) / 2).toFixed(1);
+        const dirText = seg.dir === 'N-S' ? 'شمال ← جنوب' : 'جنوب ← شمال';
+        const dirBadge =
+          seg.dir === 'N-S'
+            ? 'bg-sky-100 text-sky-800 border border-sky-200'
+            : 'bg-indigo-100 text-indigo-800 border border-indigo-200';
+
+        const delayClass =
+          seg.delay >= 10
+            ? 'text-rose-700 bg-rose-100 border border-rose-200'
+            : seg.delay >= 5
+            ? 'text-amber-800 bg-amber-100 border border-amber-200'
+            : 'text-teal-800 bg-teal-100 border border-teal-200';
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-tealbrand-50/40 transition';
+        tr.innerHTML = `
+          <td class="py-3.5 px-4 font-bold text-navy-950">
+            <span class="text-xs font-mono text-slate-400 ml-1.5" dir="ltr">[${seg.id}]</span>
+            ${seg.name}
+          </td>
+          <td class="py-3.5 px-4 text-center">
+            <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold ${dirBadge}">
+              ${dirText}
+            </span>
+          </td>
+          <td class="py-3.5 px-4 text-center font-semibold text-slate-800">
+            ${seg.vmin}–${seg.vmax} كم/س
+            <span class="block text-[11px] text-slate-500">متوسط: ${avgSpeed} كم/س</span>
+          </td>
+          <td class="py-3.5 px-4 text-center font-extrabold text-rose-700">
+            ${dropPct}%
+          </td>
+          <td class="py-3.5 px-4 text-center">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold ${delayClass}">
+              ${seg.delay.toFixed(1)} دقيقة
+            </span>
+          </td>
+          <td class="py-3.5 px-4 text-center">
+            <button type="button" class="focus-seg-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-tealbrand-600 text-white text-xs font-bold transition cursor-pointer">
+              <i class="fa-solid fa-route"></i>
+              <span>تركيز على الخريطة</span>
+            </button>
+          </td>
+        `;
+
+        tr.querySelector('.focus-seg-btn').addEventListener('click', () => {
+          const targetGroup = seg.dir === 'N-S' ? layerGroups.ns : layerGroups.sn;
+          if (!mapInstance.hasLayer(targetGroup)) {
+            mapInstance.addLayer(targetGroup);
+          }
+          const segBounds = L.polyline(seg.pts).getBounds();
+          const segPoly = segmentPolylines[seg.id] ? segmentPolylines[seg.id].layer : null;
+          scrollToMapAndFocus(
+            null,
+            segBounds,
+            segPoly,
+            `التركيز على المقطع: ${seg.name} (${dirText}) — السرعة ${seg.vmin}–${seg.vmax} كم/س | التأخير ${seg.delay} دقيقة`
+          );
+        });
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    /**
+     * Tabs & Filter Event Listeners
+     */
+    function initInteractiveControls() {
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-tab');
+          tabButtons.forEach(b => {
+            b.classList.remove('active', 'text-white');
+            b.classList.add('text-slate-700');
+          });
+          btn.classList.add('active', 'text-white');
+          btn.classList.remove('text-slate-700');
+
+          tabPanels.forEach(panel => {
+            if (panel.id === targetId) {
+              panel.classList.remove('hidden');
+            } else {
+              panel.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      document.getElementById('site-search').addEventListener('input', renderSitesTable);
+      document.getElementById('site-score-filter').addEventListener('change', renderSitesTable);
+
+      document.getElementById('seg-search').addEventListener('input', renderSegmentsTable);
+      document.getElementById('seg-dir-filter').addEventListener('change', renderSegmentsTable);
+      document.getElementById('seg-delay-filter').addEventListener('change', renderSegmentsTable);
+    }
+
+    /**
+     * ArcGIS & Remote Sensing Gallery Artifacts Data (10 Professional Artifacts)
+     */
+    const GALLERY_ARTIFACTS = [
+      {
+        id: 'art-1',
+        type: 'arcgis',
+        categoryLabel: 'الخرائط التطبيقية (ArcGIS)',
+        filename: '16687.jpg',
+        title: 'لوحة المبادرة الاستشارية والمنهجية المطبقة',
+        location: 'طريق الملك فهد بالكامل — الرياض (~44 كم)',
+        summary: 'عرض شامل للمسار (~44 كم)، مواقع الأولوية، وأبعاد جيب الطوارئ القياسي (30 م × 3.5 م) ومنصة السحب الآلية.',
+        methodology: 'تكامل طبقات نظم المعلومات الجغرافية (ArcGIS Layout) مع مؤشرات الأداء المروري (السرعة المرجعية 90 كم/س) لإنتاج لوحة قرار تنفيذية موحدة.',
+        notes: 'توضح اللوحة المراحل الثلاث للتنفيذ (التدقيق المكاني، المشروع التجريبي لـ 4 مواقع 3/3، والتعميم الذكي) وتعد المرجع البصري الرئيسي لعرض المبادرة على أصحاب المصلحة.',
+        tags: ['ArcGIS', 'لوحة تنفيذية', '44 كم', '30م × 3.5م'],
+        theme: 'from-navy-800 via-teal-900 to-navy-950',
+        svgIcon: `
+          <svg viewBox="0 0 220 120" class="w-48 h-28 drop-shadow-lg" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="14" width="192" height="92" rx="10" stroke="#2dd4bf" stroke-opacity="0.45" stroke-width="1.5" fill="#060c18" fill-opacity="0.55"/>
+            <path d="M52 24 L82 96" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+            <path d="M58 24 L88 96" stroke="#14b8a6" stroke-width="2" stroke-dasharray="4 4"/>
+            <circle cx="63" cy="50" r="5" fill="#fbbf24" stroke="#fff" stroke-width="1.5"/>
+            <circle cx="72" cy="72" r="5" fill="#fbbf24" stroke="#fff" stroke-width="1.5"/>
+            <rect x="112" y="28" width="76" height="10" rx="3" fill="#2dd4bf" fill-opacity="0.45"/>
+            <rect x="112" y="46" width="58" height="8" rx="3" fill="#94a3b8" fill-opacity="0.45"/>
+            <rect x="112" y="64" width="76" height="26" rx="5" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.6" stroke-width="1.2"/>
+            <path d="M122 82 L138 72 L152 78 L178 69" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+          </svg>`
+      },
+      {
+        id: 'art-2',
+        type: 'arcgis',
+        categoryLabel: 'الخرائط التطبيقية (ArcGIS)',
+        filename: '16683_2.jpg',
+        title: 'مخرجات التحليل المكاني التفاعلي على ArcGIS Online',
+        location: 'محور الرياض المركزي — مواقع proposed_pocket_site',
+        summary: 'توزيع مقاطع التباطؤ ومواقع جيوب الطوارئ المقترحة (proposed_pocket_site) مع اتجاهات التدفق المروري.',
+        methodology: 'نشر طبقات الخطوط والمناطق الساخنة (Hotspots) عبر ArcGIS Online مع الترميز اللوني حسب حدة التأخير وتحديد بؤر التباطؤ الحرجة.',
+        notes: 'تظهر الخريطة تركز التباطؤ الشديد في المقاطع الوسطى حول العليا والمعذر والوشم، ما يؤكد أولوية تخصيص جيوب الطوارئ قبل مداخل الأنفاق ونقاط الاندماج.',
+        tags: ['ArcGIS Online', 'proposed_pocket_site', 'تحليل شبكي'],
+        theme: 'from-navy-800 via-indigo-950 to-navy-950',
+        svgIcon: `
+          <svg viewBox="0 0 220 120" class="w-48 h-28 drop-shadow-lg" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 90 Q110 70 200 35" stroke="#475569" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <path d="M20 35 Q110 55 200 90" stroke="#475569" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <path d="M78 14 L132 106" stroke="#c026d3" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="96" cy="44" r="14" fill="#ef4444" fill-opacity="0.3" stroke="#ef4444" stroke-width="1.5"/>
+            <circle cx="96" cy="44" r="4" fill="#f8fafc"/>
+            <circle cx="114" cy="74" r="16" fill="#ef4444" fill-opacity="0.32" stroke="#ef4444" stroke-width="1.5"/>
+            <circle cx="114" cy="74" r="4" fill="#fbbf24"/>
+            <path d="M90 36 L102 36 L96 26 Z" fill="#e879f9"/>
+            <path d="M108 82 L120 82 L114 92 Z" fill="#e879f9"/>
+          </svg>`
+      },
+      {
+        id: 'art-3',
+        type: 'rs',
+        categoryLabel: 'الاستشعار عن بُعد والمرئيات الفضائية',
+        filename: '16555.jpg',
+        title: 'تحليل مرئية فضائية لمحور كافد وشارع المترو 3',
+        location: 'مركز الملك عبدالله المالي (KAFD) — تقاطع الدائري الشمالي',
+        summary: 'رصد مراكز الجذب النهارية (محطة المركز المالي، برج أرامكو) وتأثيرها المباشر على حركة الاندماج والانسيابية.',
+        methodology: 'تفسير بصري لمرئية فضائية عالية الدقة (High-Resolution Satellite Imagery) لتحديد الكثافة البنائية ومداخل ومخارج محطة المترو والأبراج.',
+        notes: 'تؤكد المرئية الفضائية الطبيعة النهارية والمختلطة العالية للمنطقة، ما يبرر تصنيف تقاطع الدائري الشمالي (كافد) ضمن مواقع الأولوية القصوى (3/3) بسبب تداخل المسارات.',
+        tags: ['استشعار عن بُعد', 'KAFD', 'مترو الرياض', 'أولوية 3/3'],
+        theme: 'from-slate-900 via-teal-950 to-navy-950',
+        svgIcon: `
+          <svg viewBox="0 0 220 120" class="w-48 h-28 drop-shadow-lg" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="16" width="180" height="88" rx="10" stroke="#14b8a6" stroke-opacity="0.4" fill="#0b1528"/>
+            <path d="M40 86 Q105 26 160 32 Q180 60 115 92 Z" fill="#1e293b" stroke="#2dd4bf" stroke-width="1.8"/>
+            <path d="M35 28 L108 98" stroke="#fbbf24" stroke-width="3" stroke-dasharray="6 4"/>
+            <rect x="135" y="42" width="22" height="32" rx="3" fill="#0d9488" fill-opacity="0.45" stroke="#2dd4bf" stroke-width="1.2"/>
+            <circle cx="92" cy="48" r="10" fill="#0f766e" fill-opacity="0.45" stroke="#fff" stroke-width="1.5"/>
+            <text x="92" y="52" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">M</text>
+          </svg>`
+      },
+      {
+        id: 'art-4',
+        type: 'rs',
+        categoryLabel: 'الاستشعار عن بُعد والمرئيات الفضائية',
+        filename: '16543.jpg',
+        title: 'تخطيط جيوب الطوارئ قرب معبر المشاة والوشم',
+        location: 'جنوب النفق — محيط معبر المشاة والوشم',
+        summary: 'إسقاط هندسي ثنائي الاتجاه لمواقع السحب وجيوب الطوارئ المقترحة على المرئية الفضائية.',
+        methodology: 'مطابقة المخطط الهندسي للجيب (30 م × 3.5 م) على الصورة الجوية للتحقق من الحيز المتاح في الاتجاهين (NB و SB) وعلاقته بمعبر المشاة.',
+        notes: 'يتيح الموقع المقترح مساحة كافية لمناطق التباطؤ والتسارع مع الحفاظ على سلامة حركة المشاة وعدم إعاقة المسارات النشطة.',
+        tags: ['إسقاط هندسي', 'معبر المشاة', 'ثنائي الاتجاه'],
+        theme: 'from-amber-950/80 via-navy-900 to-navy-950',
+        svgIcon: `
+          <svg viewBox="0 0 220 120" class="w-48 h-28 drop-shadow-lg" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="74" y="10" width="26" height="100" fill="#334155"/>
+            <rect x="120" y="10" width="26" height="100" fill="#334155"/>
+            <line x1="20" y1="60" x2="200" y2="60" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="6 4"/>
+            <rect x="58" y="72" width="16" height="24" rx="2" fill="#f59e0b" fill-opacity="0.35" stroke="#fbbf24" stroke-width="1.8"/>
+            <rect x="146" y="34" width="16" height="24" rx="2" fill="#f59e0b" fill-opacity="0.35" stroke="#fbbf24" stroke-width="1.8"/>
+            <line x1="87" y1="14" x2="87" y2="106" stroke="#fde047" stroke-width="1.5"/>
+            <line x1="133" y1="14" x2="133" y2="106" stroke="#fde047" stroke-width="1.5"/>
+          </svg>`
+      },
+      {
+        id: 'art-5',
+        type: 'rs',
+        categoryLabel: 'الاستشعار عن بُعد والمرئيات الفضائية',
+        filename: '16540.jpg',
+        title: 'نموذج ثلاثي الأبعاد لمخرج النفق الجنوبي (الوشم)',
+        location: 'مخرج النفق الجنوبي — شارع الوشم',
+        summary: 'تحقق تضاريسي وهندسي عبر Google Earth لمدخل ومخرج النفق الجنوبي ونقاط الاتصال بالخدمة.',
+        methodology: 'تحليل منظور ثلاثي الأبعاد (3D Terrain & Perspective) لقياس الميول الطولية والجدران الاستنادية ومواقع تلاقي المسارات.',
+        notes: 'التوصية الهندسية: يجب وضع جيب الطوارئ بعد منطقة الاندماج مع مسارات الخدمة لضمان رؤية واضحة ومناورة آمنة للسطحة.',
+        tags: ['Google Earth 3D', 'نموذج تضاريسي', 'مخرج الوشم'],
+        theme: 'from-slate-900 via-amber-950/60 to-navy-950',
+        svgIcon: `
+          <svg viewBox="0 0 220 120" class="w-48 h-28 drop-shadow-lg" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M98 16 L122 16 L176 106 L44 106 Z" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+            <path d="M107 16 L113 16 L126 106 L94 106 Z" fill="#0f172a"/>
+            <line x1="110" y1="22" x2="110" y2="102" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="5 5"/>
+            <circle cx="144" cy="74" r="7" fill="none" stroke="#fbbf24" stroke-width="2.2"/>
+            <text x="110" y="14" text-anchor="middle" fill="#cbd5e1" font-size="9">3D VIEW</text>
+          </svg>`
+      },
+      {
+        id: 'art-6',
+        type: 'rs',
+        categoryLabel: 'الاستشعار عن بُعد والمرئيات الفضائية',
+        filename: '16546.jpg',
+        title: 'محور وزارة الصناعة والثروة المعدنية',
+        location: 'طريق الملك فهد الفرعي والرئيسي — أمام الوزارة',
+        summary: 'دراسة التداخل بين المسار الرئيسي وطريق الخدمة لتحديد أفضل موضع لسير السحب المقترح.',
+        methodology: 'تحليل خطوط الرؤية ونطاقات الحرم الطرقي من المرئيات الفضائية لقياس الفاصل بين المسار الرئيسي وطريق الملك فهد الفرعي.',
+        notes: 'تؤكد اللقطة أهمية إبقاء حركة الاستلام والإخلاء بالسطحة مرتبطة بطريق الخدمة لتفادي تعطيل المركبات في المسار الأيمن الرئيسي.',
+        tags: ['طريق الخدمة', 'وزارة الصناعة', 'تداخل مسارات'],
+        theme: 'from-navy-800 via-rose-950/60 to-navy-950',
+        svgIcon: `
+          <svg viewBox="0 0 220 120" class="w-48 h-28 drop-shadow-lg" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="64" y="12" width="18" height="96" fill="#475569"/>
+            <rect x="92" y="12" width="36" height="96" fill="#1e293b"/>
+            <rect x="138" y="12" width="18" height="96" fill="#475569"/>
+            <line x1="88" y1="12" x2="88" y2="108" stroke="#fbbf24" stroke-width="1.5"/>
+            <line x1="132" y1="12" x2="132" y2="108" stroke="#fbbf24" stroke-width="1.5"/>
+            <circle cx="168" cy="60" r="14" fill="none" stroke="#ec4899" stroke-width="3"/>
+            <rect x="122" y="54" width="14" height="22" rx="2" fill="#f59e0b" fill-opacity="0.4" stroke="#fbbf24" stroke-width="1.5"/>
+          </svg>`
+      },
+      {
+        id: 'art-7',
+        type: 'rs',
+        categoryLabel: 'الاستشعار عن بُعد والمرئيات الفضائية',
+        filename: '16537.jpg',
+        title: 'التحقق الهندسي لعرض المسارات وجزر التشجير',
+        location: 'محور الغساني — عرض المسارات النشطة وحزام التشجير',
+        summary: 'قياس بصري مقرب لشارع الغساني وحزام التشجير للتحقق من ملاءمة أبعاد الجيب (30 م × 3.5 م).',
+        methodology: 'تكبير بصري فائق الدقة لقياس عرض المسارات الفردية والنطاق الفاصل وحزام التشجير المتبقي دون التأثير على التشجير الحضري قدر الإمكان.',
+        notes: 'تساعد هذه القراءة في تحديد ما إذا كان تنفيذ الجيب يتطلب اقتطاعاً جزئياً من الجزيرة الجانبية أو إعادة تخطيط موضعي للمسار.',
+        tags: ['قياس بصري', 'حزام التشجير', 'عرض المسارات'],
+        theme: 'from-emerald-950/70 via-navy-900 to-navy-950',
+        svgIcon: `
+          <svg viewBox="0 0 220 120" class="w-48 h-28 drop-shadow-lg" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 78 L200 42" stroke="#475569" stroke-width="26"/>
+            <path d="M20 40 L200 18" stroke="#15803d" stroke-width="12" stroke-opacity="0.55" stroke-dasharray="10 6"/>
+            <path d="M20 78 L200 42" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="8 8"/>
+            <line x1="110" y1="45" x2="110" y2="75" stroke="#2dd4bf" stroke-width="2"/>
+            <circle cx="110" cy="45" r="2.5" fill="#2dd4bf"/>
+            <circle cx="110" cy="75" r="2.5" fill="#2dd4bf"/>
+            <text x="122" y="64" fill="#2dd4bf" font-size="10" font-weight="bold">3.5m</text>
+          </svg>`
+      },
+      {
+        id: 'art-8',
+        type: 'rs',
+        categoryLabel: 'الاستشعار عن بُعد والمرئيات الفضائية',
+        filename: '16534.jpg',
+        title: 'مسح فضائي شامل لمحور المربع وجامعة رياض العلم',
+        location: 'حي المربع — محيط جامعة رياض العلم وأبراج المربع',
+        summary: 'تحليل استمرارية التدفق المروري والارتداد (Queueing & Spillback) على طول المحور المركزي.',
+        methodology: 'مسح جوي بزاوية مائلة (Oblique Imagery) لقراءة امتداد طوابير الانتظار ومناطق الضغط المتزامن بين المخارج المتقاربة.',
+        notes: 'توضح المرئية كيف تتسبب أعطال المركبات في موجات تباطؤ مرتدة تمتد إلى محيط جامعة رياض العلم وحي المربع في أوقات الذروة.',
+        tags: ['مسح فضائي', 'حي المربع', 'ارتداد مروري'],
+        theme: 'from-navy-900 via-cyan-950 to-navy-950',
+        svgIcon: `
+          <svg viewBox="0 0 220 120" class="w-48 h-28 drop-shadow-lg" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M108 12 Q100 58 118 108" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+            <path d="M98 12 Q90 58 108 108" stroke="#94a3b8" stroke-width="2" stroke-opacity="0.6"/>
+            <path d="M118 12 Q110 58 128 108" stroke="#94a3b8" stroke-width="2" stroke-opacity="0.6"/>
+            <circle cx="62" cy="52" r="8" fill="#0d9488" fill-opacity="0.5" stroke="#2dd4bf" stroke-width="1.5"/>
+            <circle cx="156" cy="48" r="8" fill="#d97706" fill-opacity="0.5" stroke="#fbbf24" stroke-width="1.5"/>
+            <circle cx="148" cy="78" r="6" fill="#ec4899" fill-opacity="0.5" stroke="#f472b6" stroke-width="1.2"/>
+          </svg>`
+      },
+      {
+        id: 'art-9',
+        type: 'rs',
+        categoryLabel: 'الاستشعار عن بُعد والمرئيات الفضائية',
+        filename: '16531.jpg',
+        title: 'تقاطع شارع الوشم ومخرج النفق الجنوبي',
+        location: 'مخرج النفق الجنوبي — تقاطع شارع الوشم ومحيط القصر الأحمر',
+        summary: 'رصد نقاط الاندماج المروري ومحيط القصر الأحمر وتداخل الحركة الصاعدة من النفق مع الطريق العابر.',
+        methodology: 'تحليل مكاني للمحاور المتقاطعة عبر المرئية الفضائية لرصد زوايا التداخل ومسافات الأمان بعد مخرج النفق.',
+        notes: 'تؤيد هذه القراءة ضرورة التنسيق بين إشارات التأمين المسبقة (الخطوة 2 في التشغيل) وموقع الجيب لتقليص الحوادث الجانبية.',
+        tags: ['شارع الوشم', 'القصر الأحمر', 'نقاط اندماج'],
+        theme: 'from-navy-800 via-amber-950/70 to-navy-950',
+        svgIcon: `
+          <svg viewBox="0 0 220 120" class="w-48 h-28 drop-shadow-lg" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M40 104 L180 16" stroke="#475569" stroke-width="16"/>
+            <path d="M40 104 L180 16" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 4"/>
+            <path d="M20 56 Q110 60 200 84" stroke="#64748b" stroke-width="10"/>
+            <circle cx="110" cy="60" r="10" fill="#ef4444" fill-opacity="0.35" stroke="#fbbf24" stroke-width="2"/>
+            <circle cx="110" cy="60" r="3" fill="#fff"/>
+          </svg>`
+      },
+      {
+        id: 'art-10',
+        type: 'rs',
+        categoryLabel: 'الاستشعار عن بُعد والمرئيات الفضائية',
+        filename: '16528.jpg',
+        title: 'تحليل تفرعات حي النخيلية ومخارج النفق',
+        location: 'حي النخيلية — تفرعات مخرج النفق الجنوبي (الوشم)',
+        summary: 'تقييم البدائل المكانية للجيب بعد مخرج النفق ومقارنة سهولة وصول السطحات ومخارج الطوارئ.',
+        methodology: 'تحليل شبكة الشوارع الفرعية المحيطة (Alsekaki / الحسى / الفارعة) بالاستشعار عن بُعد لتأمين مسارات إخلاء بديلة.',
+        notes: 'يتيح التحليل المقارن للبدائل المكانية اختيار الموقع الأقل تأثيراً على النسيج السكني والأسرع وصولاً لطرق الخدمة.',
+        tags: ['حي النخيلية', 'بدائل مكانية', 'مسارات إخلاء'],
+        theme: 'from-slate-900 via-indigo-950/80 to-navy-950',
+        svgIcon: `
+          <svg viewBox="0 0 220 120" class="w-48 h-28 drop-shadow-lg" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M62 12 L106 108" stroke="#fbbf24" stroke-width="5"/>
+            <path d="M24 38 L196 74" stroke="#475569" stroke-width="3"/>
+            <path d="M36 96 L186 24" stroke="#475569" stroke-width="2.5" stroke-dasharray="4 4"/>
+            <circle cx="80" cy="50" r="6" fill="#14b8a6" stroke="#fff" stroke-width="1.5"/>
+            <circle cx="94" cy="82" r="6" fill="#3b82f6" stroke="#fff" stroke-width="1.5"/>
+            <path d="M148 36 L148 86" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="3 3"/>
+          </svg>`
+      }
+    ];
+
+    /**
+     * Render ArcGIS & Remote Sensing Gallery Cards
+     */
+    function renderGallery(filterType = 'all') {
+      const grid = document.getElementById('arcgis-rs-grid');
+      if (!grid) return;
+
+      const items = GALLERY_ARTIFACTS.filter(item => filterType === 'all' || item.type === filterType);
+      grid.innerHTML = '';
+
+      items.forEach(item => {
+        const isArcGIS = item.type === 'arcgis';
+        const badgeStyle = isArcGIS
+          ? 'bg-amberbrand-500/20 text-amberbrand-300 border border-amberbrand-500/40'
+          : 'bg-tealbrand-500/20 text-tealbrand-300 border border-tealbrand-500/40';
+        const iconClass = isArcGIS ? 'fa-map-location-dot' : 'fa-satellite';
+
+        const card = document.createElement('article');
+        card.className = 'group bg-navy-900/90 hover:bg-navy-800/95 border border-slate-800 hover:border-tealbrand-500/60 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col cursor-pointer';
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `عرض تفاصيل ${item.title}`);
+
+        card.innerHTML = `
+          <!-- Visual Placeholder Thumbnail with Styled SVG -->
+          <div class="relative h-44 bg-gradient-to-br ${item.theme} flex items-center justify-center overflow-hidden border-b border-slate-800">
+            <div class="absolute inset-0 opacity-15" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 16px 16px;"></div>
+            <div class="relative z-10 transform group-hover:scale-105 transition-transform duration-300">
+              ${item.svgIcon}
+            </div>
+            <!-- Category Badge -->
+            <span class="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 text-[11px] font-extrabold px-2.5 py-1 rounded-full ${badgeStyle}">
+              <i class="fa-solid ${iconClass}"></i>
+              <span>${isArcGIS ? 'ArcGIS' : 'استشعار عن بُعد'}</span>
+            </span>
+            <!-- Exact Filename Badge -->
+            <span dir="ltr" class="absolute bottom-3 left-3 z-20 font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-navy-950/90 text-slate-200 border border-slate-600/80 shadow">
+              ${item.filename}
+            </span>
+          </div>
+
+          <!-- Card Body -->
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center gap-1.5 text-[11px] text-tealbrand-300 font-semibold">
+                <i class="fa-solid fa-location-dot text-amberbrand-400"></i>
+                <span class="truncate">${item.location}</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold text-white group-hover:text-tealbrand-300 transition leading-snug">
+                ${item.title}
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-2">
+                ${item.summary}
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                ${item.tags.slice(0, 2).map(tag => `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-navy-950 text-slate-300 border border-slate-700">${tag}</span>`).join('')}
+              </div>
+              <span class="text-xs font-bold text-amberbrand-400 group-hover:text-amberbrand-300 whitespace-nowrap">
+                الموجز الفني <i class="fa-solid fa-arrow-left mr-1"></i>
+              </span>
+            </div>
+          </div>
+        `;
+
+        const openHandler = () => openArtifactModal(item);
+        card.addEventListener('click', openHandler);
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openHandler();
+          }
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    /**
+     * Lightbox / Modal Controls
+     */
+    function openArtifactModal(item) {
+      const modal = document.getElementById('artifact-modal');
+      if (!modal) return;
+
+      const isArcGIS = item.type === 'arcgis';
+      const headerEl = document.getElementById('modal-visual-header');
+      headerEl.className = `relative h-48 sm:h-56 w-full flex items-center justify-center overflow-hidden border-b border-slate-800 bg-gradient-to-br ${item.theme}`;
+
+      const catBadge = document.getElementById('modal-category-badge');
+      catBadge.className = `text-xs font-extrabold px-3 py-1 rounded-full ${
+        isArcGIS
+          ? 'bg-amberbrand-500/25 text-amberbrand-200 border border-amberbrand-400/50'
+          : 'bg-tealbrand-500/25 text-tealbrand-200 border border-tealbrand-400/50'
+      }`;
+      catBadge.textContent = item.categoryLabel;
+
+      document.getElementById('modal-filename-badge').textContent = item.filename;
+      document.getElementById('modal-svg-container').innerHTML = item.svgIcon;
+      document.getElementById('modal-location').textContent = item.location;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-description').textContent = item.summary;
+      document.getElementById('modal-methodology').textContent = item.methodology;
+      document.getElementById('modal-notes').textContent = item.notes;
+
+      const tagsWrap = document.getElementById('modal-tags');
+      tagsWrap.innerHTML = item.tags
+        .map(tag => `<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-navy-950 text-slate-200 border border-slate-700">${tag}</span>`)
+        .join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeArtifactModal() {
+      const modal = document.getElementById('artifact-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function initGalleryControls() {
+      const filterBtns = document.querySelectorAll('.gallery-filter-btn');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-gallery-filter');
+          filterBtns.forEach(b => {
+            b.classList.remove('active', 'bg-tealbrand-600', 'text-white', 'shadow');
+            b.classList.add('text-slate-300');
+          });
+          btn.classList.add('active', 'bg-tealbrand-600', 'text-white', 'shadow');
+          btn.classList.remove('text-slate-300');
+          renderGallery(filter);
+        });
+      });
+
+      const modal = document.getElementById('artifact-modal');
+      document.getElementById('modal-close-btn').addEventListener('click', closeArtifactModal);
+      document.getElementById('modal-close-footer').addEventListener('click', closeArtifactModal);
+      modal.addEventListener('click', e => {
+        if (e.target === modal) closeArtifactModal();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeArtifactModal();
+        }
+      });
+
+      renderGallery('all');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initLiveMap();
+      initInteractiveControls();
+      initGalleryControls();
+      renderSitesTable();
+      renderSegmentsTable();
+    });
+  </script>
+</body>
+</html>
